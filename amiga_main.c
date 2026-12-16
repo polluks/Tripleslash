@@ -18,6 +18,11 @@
 #include <string.h>
 #include "a3.h"
 
+#ifdef __GNUC__
+__attribute__((used))
+#endif
+static const char version_tag[] = "$VER: Tripleslash 0.1 (16.12.2026)";
+
 #define FBW  A3_FBW
 #define FBH  A3_FBH
 #define OUTW A3_FBW
