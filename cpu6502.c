@@ -70,7 +70,7 @@ static void addr(int mode, int t)
                  cross = ((base & 0xFF) + X) > 0xFF; break;
     case M_ABSY: base = fetch16(); ea = (UWORD)(base + Y);
                  cross = ((base & 0xFF) + Y) > 0xFF; break;
-    case M_INDX: z = (UBYTE)(fetch() + X); ea = zp16(z); break;
+    case M_INDX: z = (UBYTE)(fetch() + X); kind = K_IND; ezp = z; ey = 0; break;
     case M_INDY: kind = K_IND; ezp = fetch(); ey = Y;
                  base = zp16(ezp);
                  cross = ((base & 0xFF) + Y) > 0xFF; break;

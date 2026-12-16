@@ -4,7 +4,8 @@ Apple III (Apple ///) emulator for AmigaOS 3 / AmigaOS 4 / MorphOS, written in p
 (no C++, no SDL, no CGX), aimed at vbcc (`+aos68k`). Purpose: testing
 [PETSCIIRobots-III](https://github.com/polluks/PETSCIIRobots-III) under SOS.
 
-**Status: early work in progress. Nothing here has been compiled or tested yet.**
+**Status: early work in progress. The core, memory, I/O, font and video modules
+compile cleanly and the emulator links; disk images are not loaded yet.**
 
 ## Files
 
@@ -12,9 +13,11 @@ Apple III (Apple ///) emulator for AmigaOS 3 / AmigaOS 4 / MorphOS, written in p
 |------|---------|
 | `a3.h` | Shared interfaces |
 | `cpu6502.c` | NMOS 6502 core with Apple III hooks (zero page, stack, `(zp),Y`) |
-| `a3mem.c` | Banking, zero-page/environment/bank registers, extended addressing |
+| `a3mem.c` | Banking, zero-page/environment/bank registers, extended addressing (`(zp,X)`/`(zp),Y`) |
 | `a3io.c` | Two 6522 VIAs, keyboard KA port, timers, IRQ |
-| `amiga_main.c` | Amiga platform layer (graphics.library only, `WriteChunkyPixels`) |
+| `a3font.c` | PETSCII 8x8 font registered via `diskfont.library` (`AddFont`/`OpenDiskFont`) |
+| `a3video.c` | 40-column text rendering, `a3_init`/`a3_render`/`a3_shutdown` |
+| `amiga_main.c` | Amiga platform layer (graphics.library + diskfont.library, `WriteChunkyPixels`) |
 
 ## Build switches (`amiga_main.c`)
 
@@ -23,7 +26,7 @@ Apple III (Apple ///) emulator for AmigaOS 3 / AmigaOS 4 / MorphOS, written in p
 
 ## Not implemented yet
 
-- Video rendering (`a3_render`), ROM loading and `a3_init`/`a3_shutdown`
+- ROM loading and full `a3_init` setup (the CPU core and 40-column text renderer work)
 - Floppy controller and disk images
 - Most of the I/O area `$C000-$CFFF` (KB port, speaker, soft switches, clock, ACIA)
 - See the TODO lists at the top of `a3mem.c` and `a3io.c` for unverified details

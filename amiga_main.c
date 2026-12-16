@@ -18,9 +18,9 @@
 #include <string.h>
 #include "a3.h"
 
-#define FBW  560
-#define FBH  192
-#define OUTW 560
+#define FBW  A3_FBW
+#define FBH  A3_FBH
+#define OUTW A3_FBW
 #ifdef A3_NO_DOUBLE
 #define OUTH FBH                    /* no line doubling (68k) */
 #else
@@ -87,8 +87,8 @@ int main(int argc, char **argv)
     BOOL run = TRUE;
 
 #ifdef A3_MANUAL_LIBS
-    IntuitionBase = (struct IntuitionBase *)OpenLibrary("intuition.library", 39);
-    GfxBase = (struct GfxBase *)OpenLibrary("graphics.library", 40);
+    IntuitionBase = (struct IntuitionBase *)OpenLibrary((CONST_STRPTR)"intuition.library", 39);
+    GfxBase = (struct GfxBase *)OpenLibrary((CONST_STRPTR)"graphics.library", 40);
     atexit(close_libs);
     if (!IntuitionBase || !GfxBase) {
         puts("requires intuition.library 39 and graphics.library 40");
@@ -104,12 +104,12 @@ int main(int argc, char **argv)
     scr = OpenScreenTags(NULL,
         SA_Width, OUTW, SA_Height, OUTH, SA_Depth, 4,
         SA_Type, CUSTOMSCREEN, SA_Quiet, TRUE, SA_ShowTitle, FALSE,
-        SA_Title, "Tripleslash", TAG_DONE);
+        SA_Title, (ULONG)"Tripleslash", TAG_DONE);
     if (!scr) { a3_shutdown(); return 20; }
     set_palette(scr);
 
     win = OpenWindowTags(NULL,
-        WA_CustomScreen, scr, WA_Left, 0, WA_Top, 0,
+        WA_CustomScreen, (ULONG)scr, WA_Left, 0, WA_Top, 0,
         WA_Width, OUTW, WA_Height, OUTH,
         WA_Borderless, TRUE, WA_Backdrop, TRUE, WA_Activate, TRUE,
         WA_RMBTrap, TRUE,

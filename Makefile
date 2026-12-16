@@ -14,13 +14,9 @@
 #   make A3_NO_DOUBLE=1
 #   make TOOLCHAIN=vbcc A3_MANUAL_LIBS=1 A3_NO_DOUBLE=1
 #
-# Note: the platform functions a3_init(), a3_render() and a3_shutdown() are
-# still marked TODO in the README, so the link step will fail until they are
-# implemented.  `make objs` already builds all translation units.
-
 TARGET  := Tripleslash
 OBJDIR  := build
-SRCS    := cpu6502.c a3mem.c a3io.c amiga_main.c
+SRCS    := cpu6502.c a3mem.c a3io.c a3font.c a3video.c amiga_main.c
 OBJS    := $(SRCS:%.c=$(OBJDIR)/%.o)
 DEPS    := $(OBJS:.o=.d)
 
@@ -66,8 +62,6 @@ ifeq ($(TOOLCHAIN),gcc)
   endif
 
   CFLAGS += -noixemul -std=gnu99 -Wall -Wextra
-  # NDK tag lists store pointers in TagItem.ti_Data (32-bit on m68k).
-  CFLAGS += -Wno-int-conversion
   ifeq ($(DEBUG),1)
     CFLAGS += -O0 -g
   else
